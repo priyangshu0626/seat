@@ -185,7 +185,7 @@ export function workingDayIndex(target, holidays = []) {
   if (t < start) return -1;
   if (!isWorkingDay(t, holidays)) return -1;
 
-  let count = 0;
+  let count = isWorkingDay(start, holidays) ? 0 : -1;
   const cursor = new Date(start);
 
   while (cursor < t) {
